@@ -1,0 +1,47 @@
+:host { all: initial; display: block; min-width: 0; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+.bakery [hidden] { display: none !important; }
+.bakery {
+  container: bakery / inline-size;
+  background: #222c41; color: #fff3e1; border: 1px solid #54607a; border-radius: 14px;
+  overflow: hidden; font: 400 .93rem / 1.37 system-ui, sans-serif;
+  max-width: 680px; margin-inline: auto;
+}
+.bakery header { padding: 11px 15px; border-bottom: 1px solid #6f7491; background: #303b54; }
+.bakery h2 { margin: 0; font-size: clamp(1.14rem, 3.8cqi, 1.48rem); font-weight: 720; overflow-wrap: anywhere; }
+.cookie { display: block; width: 100%; aspect-ratio: 1; background: #293248; }
+.cookie[data-editable="true"] { touch-action: none; cursor: crosshair; }
+.cookie:focus-visible { outline: 2px solid #f7d8a6; outline-offset: -3px; }
+.bake-editor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; padding: 10px 12px; }
+.bake-tools, .bake-brush, .bake-palette, .bake-actions, .bake-actions > div { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.bake-brush { gap: 9px; }
+.bake-actions { justify-content: space-between; padding: 8px 12px 10px; border-top: 1px solid #526078; }
+.bake-actions > div { flex-wrap: nowrap; }
+.bakery button {
+  appearance: none; cursor: pointer; min-height: 34px; padding: 5px 8px; border: 1px solid #6b7896; border-radius: 5px;
+  background: #34425e; color: #fff4e5; font: 650 .82rem / 1.2 system-ui, sans-serif;
+}
+.bakery button:hover:not(:disabled) { background: #475678; }
+.bakery button[data-tool][aria-pressed="true"], .bakery .bake-done {
+  background: #ffe3af; border-color: #e5bf87; color: #2d2b38;
+}
+.bakery button:disabled { opacity: .48; cursor: default; }
+.bake-palette button {
+  padding: 0; min-height: 29px; width: 29px; border-radius: 50%; border: 2px solid #6b7692;
+  background: radial-gradient(circle at 30% 26%, #fffbf0, var(--swatch) 42%, color-mix(in srgb, var(--swatch), #584247 25%) 94%);
+}
+.bake-palette button:hover:not(:disabled), .bake-palette button[aria-pressed="true"] { border-color: #fff1d8; background-color: var(--swatch); }
+.bakery button:focus-visible, .bakery input:focus-visible { outline: 2px solid #fce1af; outline-offset: 2px; }
+.width { display: flex; align-items: center; gap: 5px; color: #eee3d7; font-size: .79rem; }
+.width input { width: clamp(52px, 12cqi, 90px); accent-color: #f0c98e; margin: 0; }
+.bakery p { margin: 0; padding: 0 12px 9px; color: #e1d8cf; font-size: .8rem; }
+.bake-status:empty { display: none; }
+.bake-greeting {
+  padding: 10px 12px; border-top: 1px solid #9a7f69; color: #ffe3af; background: #192437;
+  overflow-wrap: anywhere; font-weight: 690;
+}
+@container bakery (max-width: 310px) {
+  .bake-actions { gap: 5px; }
+  .bakery button { padding-inline: 5px; }
+  .bake-palette button { padding-inline: 0; }
+}

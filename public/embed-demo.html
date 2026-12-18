@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./gingerbread-icon.png" type="image/png">
+  <title>New Year Gingerbread · HTML demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #292b44; background: #eeedf6; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 700px; margin: auto; padding: 21px 14px 40px; }
+    h1 { font-size: 1.4rem; margin: 0 0 7px; }
+    details { margin: 12px 0; }
+    summary { cursor: pointer; }
+    #narrow:checked ~ #gingerbread-demo { max-width: 320px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>New Year Gingerbread on a sample site</h1>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Narrow container</label>
+    <details>
+      <summary>Open a section on the host page</summary>
+      <p>This text belongs to the host page.</p>
+    </details>
+    <div id="gingerbread-demo"></div>
+    <p id="receipt" role="status">The host is waiting for a finished cookie.</p>
+  </main>
+  <script>
+    document.addEventListener('new-year-gingerbread:finished', event => {
+      const { title, pearls } = event.detail
+      document.getElementById('receipt').textContent = 'The host received “' + title + '” with ' + pearls + (pearls === 1 ? ' pearl.' : ' pearls.')
+    })
+  </script>
+  <script defer src="./new-year-gingerbread.js" data-target="#gingerbread-demo"></script>
+</body>
+</html>
